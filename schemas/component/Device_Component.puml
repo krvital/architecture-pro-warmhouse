@@ -1,0 +1,31 @@
+@startuml
+!include <C4/C4_Component>
+
+Container_Ext(extSystem, "Some external system")
+
+Container_Boundary(deviceManagement, "Device management and control") {
+        Component(api, "Router")
+
+        Component(deviceHandler, "Device handler")
+        Component(signalHandler, "Signal handler")
+
+        Component(service, "Service layer")
+        ComponentDb(db, "Device DB", "PostgreSQL", "Stores data about registered devices")
+
+        Component(client, "HTTP Client", ,"Accessing devices")
+
+        Rel(api, deviceHandler, "")
+        Rel(api, signalHandler, "")
+
+        Rel(deviceHandler, service, "")
+        Rel(signalHandler, service, "")
+
+        Rel(service, db, "")
+        Rel(service, client, "")
+}
+
+Container_Ext(deviceHub, "Device Hub")
+Rel(client, deviceHub, "Sends command")
+Rel(extSystem, api, "")
+
+@enduml

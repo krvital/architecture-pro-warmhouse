@@ -1,0 +1,46 @@
+@startuml
+package "devices.core" {
+    class Handler {
+        +GET /health()
+        +GET /devices(user-id)
+        +POST /devices(device-data)
+        +GET /devices/:id(id)
+        +PATCH /devices/:id(id, device-data)
+        +DELETE /devices/:id(id)
+        +POST /devices/:id/commands(id)
+    }
+
+    class App {
+        +wrap-defaults(handler)
+        +wrap-json-body(handler)
+        +wrap-canonical-redirect(handler)
+        +wrap-json-response(handler)
+    }
+
+    class Main {
+        +(-main [& args])
+    }
+}
+
+package "devices.db" {
+    class DB {
+        +db (atom storing devices)
+    }
+
+    class CRUD {
+        +find-by(user-id)
+        +find-by-id(id)
+        +create!(data)
+        +update!(id, data)
+        +delete!(id)
+    }
+}
+
+Handler --> CRUD : calls
+CRUD --> DB : reads/writes
+
+App --> Handler : wraps
+Main --> App : starts server
+
+@enduml
+

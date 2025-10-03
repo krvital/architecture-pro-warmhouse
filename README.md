@@ -47,15 +47,15 @@
 
 **Диаграмма контейнеров (Containers)**
 
-Добавьте диаграмму.
+![System Container Diagram](schemas/container/New_Container.png)  
 
 **Диаграмма компонентов (Components)**
 
-Добавьте диаграмму для каждого из выделенных микросервисов.
+![System Component Diagram](schemas/component/Device_Component.png)  
 
 **Диаграмма кода (Code)**
 
-Добавьте одну диаграмму или несколько.
+![System Code Diagram](schemas/code/Device_Code.png)  
 
 ## Задание 3. Разработка ER-диаграммы
 
