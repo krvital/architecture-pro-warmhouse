@@ -47,19 +47,19 @@
 
 **Диаграмма контейнеров (Containers)**
 
-![System Container Diagram](schemas/container/New_Container.png)  
+![Container Diagram](schemas/container/New_Container.png)  
 
 **Диаграмма компонентов (Components)**
 
-![System Component Diagram](schemas/component/Device_Component.png)  
+![Component Diagram](schemas/component/Device_Component.png)  
 
 **Диаграмма кода (Code)**
 
-![System Code Diagram](schemas/code/Device_Code.png)  
+![Code Diagram](schemas/code/Device_Code.png)  
 
 ## Задание 3. Разработка ER-диаграммы
 
-Добавьте сюда ER-диаграмму. Она должна отражать ключевые сущности системы, их атрибуты и тип связей между ними.
+![ER Diagram](schemas/er/ER_Diagram.png)  
 
 ## Задание 4. Создание и документирование API
 

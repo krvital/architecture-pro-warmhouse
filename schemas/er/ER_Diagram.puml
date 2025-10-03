@@ -1,0 +1,123 @@
+@startuml
+
+entity User {
+    * id : uuid <<PK, generated>>
+    --
+    name : text
+    email : text
+    phone : text
+}
+
+entity House {
+    * id : uuid <<PK, generated>>
+    --
+    name : text
+    address : text
+    user_id : number <<FK>>
+}
+
+entity DeviceHub {
+    * id : uuid <<PK, generated>>
+    --
+    name : text
+    --
+    house_id : number <<FK>>
+}
+
+
+entity Device {
+    * id : uuid <<PK, generated>>
+    --
+    name : text
+    status : enum
+    serial_number : text
+    --
+    model_id : number <<FK>>
+    type_id : number <<FK>>
+}
+
+entity DeviceModel {
+    * id : uuid <<PK, generated>>
+    --
+    name : text
+}
+
+entity DeviceType {
+    * id : uuid <<PK, generated>>
+    --
+    name: text
+}
+
+entity Scenario {
+    * id : uuid <<PK, generated>>
+    --
+    name : text
+    body : text
+    --
+    user_id : number <<FK>>
+}
+
+entity ScenarioDevice {
+    --
+    --
+    scenario_id : number <<FK>>
+    device_id : number <<FK>>
+}
+
+entity TelemetryData {
+    * id : uuid <<PK, generated>>
+    --
+    timestamp : datetime
+    data : text
+    --
+    device_id : number <<FK>>
+}
+
+entity Notification {
+    * id : uuid <<PK, generated>>
+    --
+    created_at : datetime
+    notify_at : datetime
+    type : enum
+    data : text
+    --
+    template_id : numer <<FK>>
+    user_id : number <<FK>>
+}
+
+entity NotificationTemplate {
+    * id : uuid <<PK, generated>>
+    --
+    body : text
+    --
+    notification_id : number <<FK>>
+}
+
+entity Transaction {
+    * id : uuid <<PK, generated>>
+    --
+    created_at : datetime
+    amount : number
+    type : enum
+    comment : text
+    --
+    user_id : number <<FK>>
+}
+
+User }o-- House
+User }o-- Scenario
+House }o-- DeviceHub
+DeviceHub }o-- Device
+Device ||-- DeviceType
+Device ||-- DeviceModel
+Device }o-- TelemetryData
+
+User }o-- Notification
+User }o-- Transaction
+
+Scenario }|--|| ScenarioDevice
+Device }o--|| ScenarioDevice
+
+Notification ||-- NotificationTemplate
+
+@enduml
