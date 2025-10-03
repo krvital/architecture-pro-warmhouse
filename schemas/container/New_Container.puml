@@ -1,0 +1,84 @@
+@startuml
+!include <C4/C4_Container>
+
+Person(newCustomer, "New customer", "Customer with new devices hub", person2)
+
+Boundary(clientApps, "Client Apps") {
+    Container(newWebUI, "New Web UI", "React", "Allows device management and monitoring. Scenario creation")
+    Container(androidApp, "Android Client", "Allows device management and monitoring")
+    Container(iOSApp, "iOS Client", "Allows device management and monitoring")
+}
+
+Boundary(bff, "Backend for frontend") {
+    Container(bffSPA, "Backend for SPA", "Node.js with GraphQL")
+    Container(bffAndroid, "Backend for Android", "Node.js with GraphQL")
+    Container(bffIOS, "Backend for iOS", "Node.js with GraphQL")
+}
+
+Boundary(backendAPIs, "Backend APIs") {
+    Container(billing, "Billing and subscriptions management")
+    Container(deviceManagement, "Device management and control")
+    Container(monitoring, "Monitoring and history")
+    Container(scenarioEngine, "Scenario engine", "", "Runs scenarios on triggers")
+    Container(notificationSystem, "Notification system")
+    Container(users, "Users, auth and settings")
+}
+
+ContainerQueue(messageBus, "Sensors data messages", "Apache Kafka", "Buffers data from sensors")
+
+System_Ext(smsGateway, "SMS Gateway")
+System_Ext(emailGateway, "Email Gateway")
+
+Boundary(village, "Village") {
+    Boundary(home1, "Home 1") {
+            System_Ext(deviceHub1, "Device Hub 1")
+    }
+    Boundary(home2, "Home 2") {
+        System_Ext(deviceHub2, "Device Hub 2")
+    }
+}
+Rel(newCustomer, androidApp, "Uses via phone")
+Rel(newCustomer, iOSApp, "Uses via phone")
+Rel(newCustomer, newWebUI, "Uses via browser", "HTTPS")
+
+Rel(newWebUI, bffSPA, "")
+Rel(androidApp, bffAndroid, "")
+Rel(iOSApp, bffIOS, "")
+
+Rel(bff, billing, "Provides payments, get subscriptions status")
+Rel(bff, deviceManagement, "Registers and controls devices")
+Rel(bff, monitoring, "Gets sensors history data")
+Rel(bff, scenarioEngine, "Manages scenarios")
+Rel(bff, users, "Manages users and provides auth")
+
+Rel(notificationSystem, smsGateway, "Sends SMS")
+Rel(notificationSystem, emailGateway, "Sends Email", "SMTP")
+
+Rel(scenarioEngine, notificationSystem, "Sends notification")
+Rel(billing, notificationSystem, "Sends notification")
+
+Rel(scenarioEngine, deviceManagement, "Sends control signal")
+
+Rel_U(deviceHub1, messageBus, "Sends sensors data")
+Rel_U(messageBus, monitoring, "Sends sensors data")
+
+Rel(deviceManagement, deviceHub1, "Sends control signal")
+
+Lay_L(monitoring, scenarioEngine)
+Lay_L(billing, scenarioEngine)
+
+Person(oldCustomer, "Old customer", "Customer who still have old devices")
+Container_Boundary(legacyApp, "Legacy App") {
+        Container(legacyWebApp, "Legacy web app", "Go")
+        ContainerDb(legacyAppDb, "Legacy app DB", "PostgreSQL")
+        Rel(legacyWebApp, legacyAppDb, "Stores data")
+}
+Container_Ext(oldDevice1, "Old device 1")
+Container_Ext(oldDevice2, "Old device 2")
+Rel(oldCustomer, clientApps , "Uses")
+Rel(oldCustomer, legacyWebApp , "Still have access to legacy app")
+Rel(legacyWebApp, oldDevice1,  "")
+Rel(legacyWebApp, oldDevice2,  "")
+Rel(bff, legacyWebApp, "")
+
+@enduml

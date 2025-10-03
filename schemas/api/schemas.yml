@@ -1,0 +1,10 @@
+components:
+  schemas:
+    BadRequest:
+      description: Invalid input or missing required fields
+
+    NotFound:
+      description: Resource not found
+
+    InternalServerError:
+      description: Internal server error

@@ -1,0 +1,26 @@
+asyncapi: 3.0.0
+info:
+  title: Telemetry Service Async API
+  version: 1.0.0
+servers:
+  kafka-dev:
+    host: 'kafka:9092'
+    protocol: kafka
+    description: Development Kafka cluster
+channels:
+  telemetry:
+    address: telemetry
+    messages:
+      receiveTelemetry.message:
+        contentType: application/json
+        payload:
+          $ref: 'schemas.yml#/components/schemas/TelemetryMessage'
+    description: Telemetry messages from devices
+operations:
+  receiveTelemetry:
+    action: send
+    channel:
+      $ref: '#/channels/telemetry'
+    summary: Telemetry service subscribes to device data
+    messages:
+      - $ref: '#/channels/telemetry/messages/receiveTelemetry.message'

@@ -1,13 +1,48 @@
-version: '3.8'
-
 services:
   postgres:
     image: postgres:16-alpine
     container_name: smarthome-postgres
-  ## тут нужно добавить настройки
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - ./smart_home/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+    networks:
+      - smarthome-network
 
   temperature-api:
-  ## тут нужно добавить приложение
+    build:
+      context: ./temperature-api
+      dockerfile: Dockerfile
+    container_name: temperature-api
+    ports:
+      - "8081:8080"
+    networks:
+      - smarthome-network
+
+  devices-api:
+    build:
+      context: ./devices-api
+      dockerfile: Dockerfile
+    container_name: devices-api
+    ports:
+      - "9001:8080"
+    networks:
+      - smarthome-network
+
+  scenarios-api:
+    build:
+      context: ./scenarios-api
+      dockerfile: Dockerfile
+    container_name: scenarios-api
+    ports:
+      - "9002:8080"
+    networks:
+      - smarthome-network
 
   app:
     build:

@@ -1,0 +1,8 @@
+# Include Clojure code and config
+!deps.edn
+!build.clj
+!Makefile
+!src/
+!test/
+!test-data/
+!resources/

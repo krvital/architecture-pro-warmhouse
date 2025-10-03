@@ -1,0 +1,35 @@
+version: "3.9"
+
+services:
+  devices-api-docs:
+    image: swaggerapi/swagger-ui
+    container_name: devices-api-docs
+    ports:
+      - "7001:8080"
+    environment:
+      SWAGGER_JSON: /api/devices/openapi.yml
+    volumes:
+      - ./:/api:ro
+    restart: unless-stopped
+
+  scenarios-api-docs:
+    image: swaggerapi/swagger-ui
+    container_name: scenarios-api-docs
+    ports:
+      - "7002:8080"
+    environment:
+      SWAGGER_JSON: /api/scenarios/openapi.yml
+    volumes:
+      - ./:/api:ro
+    restart: unless-stopped
+
+  telemetry-api-docs:
+    image: swaggerapi/swagger-ui
+    container_name: telemetry-api-docs
+    ports:
+      - "7003:8080"
+    environment:
+      SWAGGER_JSON: /api/telemetry/openapi.yml
+    volumes:
+      - ./:/api:ro
+    restart: unless-stopped
