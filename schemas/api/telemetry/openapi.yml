@@ -1,0 +1,51 @@
+openapi: 3.0.3
+info:
+  title: Telemetry API
+  version: 1.0.0
+servers:
+  - url: http://localhost:9003
+paths:
+  /history:
+    get:
+      summary: Get telemetry history for device
+      parameters:
+        - name: device_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: date-from
+          in: query
+          schema:
+            type: string
+        - name: date-to
+          in: query
+          schema:
+            type: string
+
+      responses:
+        '200':
+          description: Telemetry history for device
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: 'schemas.yml#/components/schemas/TelemetryMessage'
+  /simulate-telemetry:
+    post:
+      summary: Create a telemetry message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas.yml#/components/schemas/TelemetryMessage'
+      responses:
+        '201':
+          description: Telemetry message created
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas.yml#/components/schemas/TelemetryMessage'

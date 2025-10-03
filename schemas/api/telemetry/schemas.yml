@@ -1,0 +1,20 @@
+components:
+  schemas:
+    TelemetryMessage:
+      type: object
+      properties:
+        device_id:
+          type: string
+          format: uuid
+        timestamp:
+          type: string
+          format: date-time
+        type:
+          type: string
+        data:
+          type: object
+          additionalProperties: true
+      required:
+        - device_id
+        - timestamp
+        - data

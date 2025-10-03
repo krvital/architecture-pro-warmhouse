@@ -65,11 +65,23 @@
 
 ### 1. Тип API
 
-Укажите, какой тип API вы будете использовать для взаимодействия микросервисов. Объясните своё решение.
+Для основных сервисов используется OpenAPI спецификация. Там где нужно асинхронное взаимодействие, соотвественно, AsyncAPI.
 
 ### 2. Документация API
 
-Здесь приложите ссылки на документацию API для микросервисов, которые вы спроектировали в первой части проектной работы. Для документирования используйте Swagger/OpenAPI или AsyncAPI.
+Для просмотра документации нужно запустить Swagger UI локально:
+`make api-docs`
+
+- [Devices API](http://localhost:7001)
+- [Scenarios API](http://localhost:7002)
+- [Telemetry API](http://localhost:7003)
+- [Telemetry Async API](https://studio.asyncapi.com/?share=235cf02f-7f9c-4b28-b71a-45b91be0428a)
+
+Файлы JSONSchema:
+- [Devices API](schemas/api/devices/openapi.yaml)
+- [Scenarios API](schemas/api/scenarios/openapi.yaml)
+- [Telemetry API](schemas/api/telemetry/openapi.yaml)
+- [Telemetry Async API](schemas/api/telemetry/asyncapi.yaml)
 
 ## Задание 5. Работа с docker и docker-compose
 
