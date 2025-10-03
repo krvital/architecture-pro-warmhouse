@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Context>
+
+title Legacy App System Context Diagram
+
+Person(customer, "Customer", "Home owner, who monitors and controls temperature", person)
+System(webapp, "Smart Home Web App")
+System_Ext(sensor1, "Heating Sensor 1", "External device located in customer's house")
+
+Rel(customer, webapp, "Uses via browser to monitor and control temperature")
+Rel(sensor1, webapp, "Registers itself in system")
+Rel(webapp, sensor1, "Requests current temperature, send temperature control commands")
+
+@enduml
